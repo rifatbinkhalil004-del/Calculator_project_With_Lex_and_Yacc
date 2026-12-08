@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>fx-CG50 / fx-991EX Style Calculator</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="device">
+  <!-- Brand bar -->
+  <div class="brand-bar">
+    <span class="rifat">RIFAT</span>
+    <span class="model">ALL-ROUNDER01</span>
+  </div>
+
+  <!-- Screen -->
+  <div class="screen">
+    <div class="status">
+      <span id="s-mode">1:Run-Matrix</span>
+      <span id="s-angle">D</span>
+      <span id="s-shift" class="off">S</span>
+      <span id="s-alpha" class="off">A</span>
+      <span id="s-mem" class="off">M</span>
+      <span class="grow"></span>
+      <span id="s-base">Dec</span>
+    </div>
+    <div id="disp-text" class="disp-text">
+      <div id="expr" class="expr"></div>
+      <div id="result" class="result">0</div>
+    </div>
+    <canvas id="gcan" width="304" height="160" class="hidden"></canvas>
+    <div id="menu-view" class="menu-view hidden"></div>
+    <div id="optn-view" class="optn-view hidden"></div>
+  </div>
+
+  <!-- Soft menu labels -->
+  <div class="soft" id="soft">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="fkeys">
+    <button data-f="1">F1</button><button data-f="2">F2</button>
+    <button data-f="3">F3</button><button data-f="4">F4</button>
+    <button data-f="5">F5</button><button data-f="6">F6</button>
+  </div>
+
+  <!-- Row: SHIFT OPTN VARS MENU + cursor + EXIT -->
+  <div class="row ctrl">
+    <button class="k shift" id="b-shift" data-a="shift">SHIFT</button>
+    <button class="k" data-a="optn">OPTN</button>
+    <button class="k" data-a="vars">VARS</button>
+    <button class="k" data-a="menu">MENU</button>
+    <button class="k nav" data-a="up">▲</button>
+    <button class="k" data-a="exit">EXIT</button>
+  </div>
+  <div class="row ctrl2">
+    <button class="k alpha" id="b-alpha" data-a="alpha">ALPHA</button>
+    <button class="k" data-a="x2">x²</button>
+    <button class="k" data-a="pow">^</button>
+    <button class="k" data-a="log">log</button>
+    <button class="k nav" data-a="left">◀</button>
+    <button class="k nav" data-a="down">▼</button>
+    <button class="k nav" data-a="right">▶</button>
+  </div>
+
+  <!-- Function row -->
+  <div class="row">
+    <button class="k fn" data-m="frac" data-s="mix"><i>a b/c</i><b>▢/▢</b></button>
+    <button class="k fn" data-m="sqrt" data-s="cbrt"><i>∛</i><b>√</b></button>
+    <button class="k fn" data-m="sqr" data-s="cube"><i>x³</i><b>x²</b></button>
+    <button class="k fn" data-m="pow" data-s="nroot"><i>ˣ√</i><b>x□</b></button>
+    <button class="k fn" data-m="log" data-s="10x"><i>10ˣ</i><b>log</b></button>
+    <button class="k fn" data-m="ln" data-s="ex"><i>eˣ</i><b>ln</b></button>
+  </div>
+  <div class="row">
+    <button class="k fn" data-m="sin" data-s="asin" data-a="sinh"><i>sin⁻¹</i><b>sin</b><em>sinh</em></button>
+    <button class="k fn" data-m="cos" data-s="acos" data-a="cosh"><i>cos⁻¹</i><b>cos</b><em>cosh</em></button>
+    <button class="k fn" data-m="tan" data-s="atan" data-a="tanh"><i>tan⁻¹</i><b>tan</b><em>tanh</em></button>
+    <button class="k" data-a="(">(</button>
+    <button class="k" data-a=")">)</button>
+    <button class="k" data-a=",">,</button>
+  </div>
+
+  <!-- Numbers + ops (white keys style) -->
+  <div class="row">
+    <button class="k num" data-n="7">7</button>
+    <button class="k num" data-n="8">8</button>
+    <button class="k num" data-n="9">9</button>
+    <button class="k del" data-a="del">DEL</button>
+    <button class="k ac" data-a="ac">AC</button>
+  </div>
+  <div class="row">
+    <button class="k num" data-n="4">4</button>
+    <button class="k num" data-n="5">5</button>
+    <button class="k num" data-n="6">6</button>
+    <button class="k op" data-o="*">×</button>
+    <button class="k op" data-o="/">÷</button>
+  </div>
+  <div class="row">
+    <button class="k num" data-n="1">1</button>
+    <button class="k num" data-n="2">2</button>
+    <button class="k num" data-n="3">3</button>
+    <button class="k op" data-o="+">+</button>
+    <button class="k op" data-o="-">−</button>
+  </div>
+  <div class="row">
+    <button class="k num" data-n="0">0</button>
+    <button class="k num" data-n=".">.</button>
+    <button class="k" data-a="exp">×10ˣ</button>
+    <button class="k" data-a="neg">(−)</button>
+    <button class="k exe" data-a="exe">EXE</button>
+  </div>
+
+  <!-- Extra useful row -->
+  <div class="row extra">
+    <button class="k sm" data-a="ans">Ans</button>
+    <button class="k sm" data-m="pi" data-s="e"><i>e</i><b>π</b></button>
+    <button class="k sm" data-m="fact" data-s="rand"><i>Ran#</i><b>x!</b></button>
+    <button class="k sm" data-m="nCr" data-s="nPr"><i>nPr</i><b>nCr</b></button>
+    <button class="k sm" data-m="abs" data-s="arg"><i>Arg</i><b>Abs</b></button>
+    <button class="k sm" data-a="eng">ENG</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
